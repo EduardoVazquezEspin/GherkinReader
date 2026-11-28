@@ -1,6 +1,5 @@
 using System.Text.RegularExpressions;
-using Gherkin;
-using Gherkin.parser;
+using GherkinReader.model;
 
 namespace GherkinReader.parser.idle;
 

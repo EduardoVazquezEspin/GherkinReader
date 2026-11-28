@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
+using GherkinReader.model;
 
-namespace Gherkin.parser.test;
+namespace GherkinReader.parser.test;
 
 internal class AddSentence<TContext> : IParser<TContext> where TContext : new()
 {
@@ -21,7 +22,7 @@ internal class AddSentence<TContext> : IParser<TContext> where TContext : new()
         if(handler is null)
             throw new Exception($"Step does not match any implementation: {line.Trim()}");
         
-        context.File.Tests[^1].sentences.Add(new GherkinSentence<TContext>
+        context.File.Tests[^1].sentences.Add(new GherkinSentence
         {
             Handler = handler,
             Groups = handlerMatch,

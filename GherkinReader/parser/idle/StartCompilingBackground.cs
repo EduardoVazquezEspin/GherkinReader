@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Gherkin.parser.idle;
+namespace GherkinReader.parser.idle;
 
 internal class StartCompilingBackground<TContext> : IParser<TContext> where TContext : new()
 {

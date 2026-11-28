@@ -6,7 +6,7 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <IsPackable>false</IsPackable>
-        <RootNamespace>CalculatorAPI.NUnit.Test</RootNamespace>
+        <RootNamespace>GherkinReader.NUnit.Test</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>

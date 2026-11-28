@@ -1,7 +1,6 @@
 using System.Text.RegularExpressions;
-using Gherkin;
 
-namespace CalculatorAPI.Test;
+namespace GherkinReader.NUnit.Test.steps;
 
 public class GherkinReaderSteps : GherkinReader<GherkinReaderTestContext>
 {

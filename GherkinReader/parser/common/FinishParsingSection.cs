@@ -1,4 +1,4 @@
-namespace Gherkin.parser.common;
+namespace GherkinReader.parser.common;
 
 internal class FinishParsingSection<TContext> : IParser<TContext> where TContext : new()
 {

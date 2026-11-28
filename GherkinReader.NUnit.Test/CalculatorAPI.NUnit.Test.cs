@@ -1,11 +1,10 @@
-﻿using CalculatorAPI.Test;
-using Gherkin;
-using Gherkin.NUnit;
+﻿using GherkinReader.model;
+using GherkinReader.NUnit.Test.steps;
 
-namespace CalculatorAPI.NUnit.Test;
+namespace GherkinReader.NUnit.Test;
 
 [TestFixture]
-public class CalculatorAPITests
+public class CalculatorApiTests
 {
     private const string FilePath = "/resources/calculator.postfix.gherkin";
     
@@ -20,6 +19,7 @@ public class CalculatorAPITests
     [TestCaseSource(
         typeof(GherkinReaderNUnit<CalculatorPostFixSteps>), 
         nameof(GherkinReaderNUnit<>.YieldTests),
+        // ReSharper disable once UseCollectionExpression
         new object[] {FilePath},
         Category = "Gherkin")
     ]

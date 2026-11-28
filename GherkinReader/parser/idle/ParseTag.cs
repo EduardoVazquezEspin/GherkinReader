@@ -1,5 +1,4 @@
 using System.Text.RegularExpressions;
-using Gherkin.parser;
 
 namespace GherkinReader.parser.idle;
 

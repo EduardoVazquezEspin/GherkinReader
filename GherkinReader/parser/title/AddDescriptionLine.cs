@@ -1,4 +1,4 @@
-namespace Gherkin.parser.common;
+namespace GherkinReader.parser.title;
 
 internal class AddDescriptionLine<TContext> : IParser<TContext> where TContext : new()
 {

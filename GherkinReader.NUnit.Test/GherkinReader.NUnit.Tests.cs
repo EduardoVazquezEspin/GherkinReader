@@ -1,9 +1,9 @@
-using CalculatorAPI.Test;
-using Gherkin;
-using Gherkin.NUnit;
+using GherkinReader.model;
+using GherkinReader.NUnit.Test.steps;
 
-namespace CalculatorAPI.NUnit.Test;
+namespace GherkinReader.NUnit.Test;
 
+// ReSharper disable once InconsistentNaming
 public class GherkinReader_NUnit_Tests
 {
     private const string FilePath = "/resources/gherkinreader.gherkin";
@@ -19,6 +19,7 @@ public class GherkinReader_NUnit_Tests
     [TestCaseSource(
         typeof(GherkinReaderNUnit<GherkinReaderSteps>), 
         nameof(GherkinReaderNUnit<>.YieldTests),
+        // ReSharper disable once UseCollectionExpression
         new object[] {FilePath},
         Category = "Gherkin")
     ]

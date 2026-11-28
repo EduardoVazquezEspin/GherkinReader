@@ -1,11 +1,9 @@
-using System.Runtime.ExceptionServices;
 using System.Text;
-using System.Text.RegularExpressions;
 
-namespace Gherkin;
+namespace GherkinReader.model;
 
-public class TestException<T>(int index, GherkinTest<T> test)
-    : Exception(DecorateError(index, test)) where T : new()
+public class TestException<T>(int index, GherkinTest<T> test, Exception ex)
+    : Exception(DecorateError(index, test), ex) where T : new()
 {
     private const string Tab = "    ";
     private const string HereLeft = "  > ";
@@ -38,14 +36,18 @@ public class TestException<T>(int index, GherkinTest<T> test)
 
 public class GherkinTest<TContext> : IGherkinTest where TContext : new()
 {
-    internal string title { get; init; }
+    // ReSharper disable once InconsistentNaming
+    internal string title { get; init; } = null!;
     public string Title => title;
-    internal List<GherkinSentence<TContext>> sentences { get; init; }
-    public List<IGherkinSentence> Sentences => sentences.Select(IGherkinSentence (it) => it).ToList();
+    // ReSharper disable once InconsistentNaming
+    internal List<GherkinSentence> sentences { get; init; } = null!;
+    public List<GherkinSentence> Sentences => sentences;
     
-    internal List<string> tags { get; init; }
+    // ReSharper disable once InconsistentNaming
+    internal List<string> tags { get; init; }  = null!;
     public List<string> Tags => tags;
     
+    // ReSharper disable once InconsistentNaming
     internal string? skip { get; set; }
     public string? Skip => skip;
 
@@ -86,7 +88,7 @@ public class GherkinTest<TContext> : IGherkinTest where TContext : new()
             }
             catch (Exception ex)
             {
-                throw new TestException<TContext>(sentenceIndex, this);
+                throw new TestException<TContext>(sentenceIndex, this, ex);
             }
         }
     }

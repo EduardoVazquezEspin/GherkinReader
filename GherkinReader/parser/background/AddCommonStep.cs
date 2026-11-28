@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
+using GherkinReader.model;
 
-namespace Gherkin.parser.background;
+namespace GherkinReader.parser.background;
 
 internal class AddCommonStep<TContext> : IParser<TContext> where TContext : new()
 {
@@ -16,7 +17,7 @@ internal class AddCommonStep<TContext> : IParser<TContext> where TContext : new(
         if(handler is null)
             throw new Exception($"Step does not match any implementation: {line.Trim()}");
         
-        context.File.CommonSteps.Add(new GherkinSentence<TContext>
+        context.File.CommonSteps.Add(new GherkinSentence
         {
             Handler = handler,
             Groups = handlerMatch,
