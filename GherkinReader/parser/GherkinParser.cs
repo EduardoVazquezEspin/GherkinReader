@@ -1,19 +1,16 @@
 using System.Text.RegularExpressions;
 using GherkinReader.model;
-using GherkinReader.parser.background;
-using GherkinReader.parser.common;
-using GherkinReader.parser.idle;
-using GherkinReader.parser.test;
-using GherkinReader.parser.title;
 
 namespace GherkinReader.parser;
 
 internal enum ParseState
 {
-    Idle,
     ParsingTitle,
+    ParsingDescription,
+    ParsingTags,
     ParsingBackground,
-    ParsingsTests
+    ParsingTest,
+    Idle
 }
 
 internal class GherkinParser<TContext>(
@@ -22,7 +19,7 @@ internal class GherkinParser<TContext>(
     List<Handler> thenHandlers
 ) where TContext : new()
 {
-    public ParseState State = ParseState.Idle;
+    public ParseState State = ParseState.ParsingTitle;
     public Verb? LastVerb = null;
     public List<string> Tags = new();
     public readonly GherkinFile<TContext> File = new GherkinFile<TContext>
@@ -33,21 +30,30 @@ internal class GherkinParser<TContext>(
     };
     private readonly Dictionary<ParseState, IParser<TContext>[]> _parsers = new()
     {
-        { ParseState.Idle, [
-            new IgnoreEmptyLines<TContext>(), 
-            new ParseTag<TContext>(), 
-            new StartCompilingTitle<TContext>(), 
-            new StartCompilingBackground<TContext>(), 
-            new StartParsingTest<TContext>()] },
-        { ParseState.ParsingTitle, [
-            new FinishParsingSection<TContext>(),
-            new AddDescriptionLine<TContext>()] },
-        { ParseState.ParsingBackground, [
-            new FinishParsingSection<TContext>(), 
-            new AddCommonStep<TContext>()] },
-        { ParseState.ParsingsTests, [
-            new FinishParsingSection<TContext>(), 
-            new AddSentence<TContext>()]}
+        {ParseState.ParsingTitle, [new ParseFeatureTitle<TContext>()]},
+        {ParseState.ParsingDescription, [
+            new ParseTags<TContext>(),
+            new ParseBackground<TContext>(),
+            new ParseTest<TContext>(),
+            new ParseDescription<TContext>()]},
+        {ParseState.ParsingTags, [
+            new ParseTags<TContext>(),
+            new ParseBackground<TContext>(),
+            new ParseTest<TContext>()]},
+        {ParseState.ParsingBackground, [
+            new StopParsing<TContext>(),
+            new ParseTags<TContext>(),
+            new ParseTest<TContext>(),
+            new ParseVerb<TContext>(Verb.Given)]},
+        {ParseState.ParsingTest, [
+            new StopParsing<TContext>(),
+            new ParseTags<TContext>(),
+            new ParseTest<TContext>(),
+            new ParseVerb<TContext>()]},
+        {ParseState.Idle, [
+            new StopParsing<TContext>(),
+            new ParseTags<TContext>(),
+            new ParseTest<TContext>()]}
     };
 
     private readonly Regex _skipTag = new ("^skip$", RegexOptions.IgnoreCase);

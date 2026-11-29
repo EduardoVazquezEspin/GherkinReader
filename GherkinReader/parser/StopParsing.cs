@@ -1,13 +1,12 @@
-namespace GherkinReader.parser.common;
+namespace GherkinReader.parser;
 
-internal class FinishParsingSection<TContext> : IParser<TContext> where TContext : new()
+internal class StopParsing<TContext> : IParser<TContext> where TContext : new()
 {
     public bool Parse(string line, GherkinParser<TContext> context)
     {
         if (!string.IsNullOrWhiteSpace(line))
             return false;
         context.State = ParseState.Idle;
-        context.LastVerb = null;
         return true;
     }
 }

@@ -1,11 +1,10 @@
 using System.Text.RegularExpressions;
 
-namespace GherkinReader.parser.idle;
+namespace GherkinReader.parser;
 
-internal class ParseTag<TContext> : IParser<TContext> where TContext : new()
+internal class ParseTags<TContext> : IParser<TContext> where TContext : new()
 {
     private readonly Regex _tagsRegex = new (@"\s*@(?<tag>[^\s]+)\s*", RegexOptions.IgnoreCase);
-
     public bool Parse(string line, GherkinParser<TContext> context)
     {
         var startIndex = 0;
@@ -20,6 +19,7 @@ internal class ParseTag<TContext> : IParser<TContext> where TContext : new()
         } while (startIndex < line.Length);
         
         context.Tags.AddRange(tags);
+        context.State = ParseState.ParsingTags;
         return true;
     }
 }

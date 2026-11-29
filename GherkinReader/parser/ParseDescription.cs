@@ -1,6 +1,6 @@
-namespace GherkinReader.parser.title;
+namespace GherkinReader.parser;
 
-internal class AddDescriptionLine<TContext> : IParser<TContext> where TContext : new()
+internal class ParseDescription<TContext> : IParser<TContext> where TContext : new()
 {
     public bool Parse(string line, GherkinParser<TContext> context)
     {

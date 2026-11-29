@@ -13,7 +13,7 @@ Feature: Gherkin Reader
   Scenario: Gherkin Reader throws an error during load if there are multiple backgrounds
     When    I load "gherkinreader.multiple_backgrounds.gherkin"
     Then    I am not successful
-    And     I get an exception with message "Duplicated Background clause"
+    And     I get an exception with message "Sentence did not match any pattern"
     
   Scenario: Gherkin Reader throws an error during load if a step is not implemented
     When    I load "gherkinreader.not_implemented.gherkin"

@@ -1,8 +1,8 @@
 using System.Text.RegularExpressions;
 
-namespace GherkinReader.parser.idle;
+namespace GherkinReader.parser;
 
-internal class StartCompilingTitle<TContext> : IParser<TContext> where TContext : new()
+internal class ParseFeatureTitle<TContext> : IParser<TContext> where TContext : new()
 {
     private readonly Regex _featureTitleRegex = new (@"^\s*Feature:\s*(?<title>.*)\s*$", RegexOptions.IgnoreCase);
     public bool Parse(string line, GherkinParser<TContext> context)
@@ -15,7 +15,7 @@ internal class StartCompilingTitle<TContext> : IParser<TContext> where TContext 
         context.Tags = new();
         
         var title = titleMatch.Groups["title"].Value;
-        context.State = ParseState.ParsingTitle;
+        context.State = ParseState.ParsingDescription;
         if (context.File.Feature is not null)
             throw new Exception($"Invalid duplicated Feature definition: {line}");
         context.File.Feature = title;
